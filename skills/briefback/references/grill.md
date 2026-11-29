@@ -25,9 +25,9 @@ for confirmation only in interactive mode.
 Work the tree in **rounds**. The **frontier** is every decision whose
 prerequisites are already settled.
 
-In interactive mode, ask the whole frontier in one round as ordinary chat text:
-number each question and give your recommended answer. Then wait. Do not repeat
-the round through a host questionnaire or picker. Use this format:
+In interactive mode, ask the whole frontier in one round: number each question
+and give your recommended answer. Then wait for the answers before the next
+round. Use this format:
 
 ```
 ❓ **Q1** - **<title>**
