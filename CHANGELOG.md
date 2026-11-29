@@ -1,5 +1,12 @@
 # @reforma/briefback
 
+## 2.4.2
+
+### Patch Changes
+
+- e79608d: Add conditional guidance for reproducing bugs, measuring improvements, testing
+  technical choices, and recording verification evidence.
+
 ## 2.4.1
 
 ### Patch Changes
