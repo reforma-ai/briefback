@@ -67,8 +67,23 @@ Accept `code-review` as an alias for `review`. A request may include a target or
 - Verify relevant claims about existing behavior in docs and old notes against
   code, config or commands. Trust the code for current behavior; follow agreed
   requirements for intended behavior. Tell the user if divergence changes the
-  work. Mark unchecked claims unverified. After edits, rerun affected checks or
-  mark them stale.
+  work. Mark unchecked claims unverified. After edits or changes to dependencies
+  or environment, rerun affected checks or mark their results stale.
+- For a bug, reproduce the reported problem on the same surface when feasible,
+  establish its mechanism, and repeat the original check after the fix. If that
+  is not possible, state what could not be reproduced, established, or rechecked
+  and why.
+- When improving a measurable metric, choose a representative workload, measure
+  a baseline, identify likely noise and correctness criteria, then test hypotheses
+  and measure results under comparable conditions. Check correctness and record
+  results and limits, including a missing baseline or incomparable measurements.
+  Do not invent a target value for the user.
+- When a disputed technical choice can be resolved cheaply, use a temporary
+  prototype or measurement to test it and record the result and limits. An
+  experiment can inform a product preference, but cannot choose it for the user.
+- For significant checks, record the revision and uncommitted changes, command
+  or application surface, relevant environment conditions, result, and gaps.
+  Keep the record with the work; scale its detail to the check.
 - Closing report: outcome, check results and material gaps in a few lines. Do not
   repeat the plan, worker reports or logs. Review uses its own format.
 - Keep durable decisions (those shaping other areas later), with why and when
