@@ -1,5 +1,11 @@
 # @reforma/briefback
 
+## 2.4.3
+
+### Patch Changes
+
+- 42cc1fc: Guide agents to search and reuse existing tests before adding coverage.
+
 ## 2.4.2
 
 ### Patch Changes
