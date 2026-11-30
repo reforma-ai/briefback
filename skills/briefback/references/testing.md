@@ -1,5 +1,17 @@
 # Good and Bad Tests
 
+## Before adding a test
+
+Search the relevant suite for tests of the same behavior, interface, or fixture
+setup. If an existing test covers the same scenario, extend its outcome instead
+of repeating the setup and action. For a distinct scenario, use a separate test
+or case in the closest suitable suite; reuse its setup when that keeps the test
+clear. Different outcomes, isolation needs, or side effects can justify a
+standalone test. Do not combine distinct scenarios just to reduce test count.
+
+When adding a standalone test, briefly note in the work report the closest
+relevant test and why it could not be extended, or say that none was found.
+
 ## Good tests
 
 Test through real interfaces, not mocks of internal parts.
