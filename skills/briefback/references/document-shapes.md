@@ -32,6 +32,30 @@ Describes the machine. Structure follows the product, not a task.
 A discussion. Context, design, trade-offs, how pieces connect.
 Not steps. Not an API list.
 
+## Map
+
+One page per domain someone will change. It compresses finished work into the
+shape that is true now: not a history, not a spec. Cite the code that owns each
+fact; when the page and the code disagree, the code wins and the page says so.
+
+- **Status line first:** `verified <date> @ <commit>`, `unverified` or `stale`.
+  Mark `verified` only after checking the claims against the code at that
+  revision.
+- What it is: the product name and the code name when they differ
+- Why this shape: the decisions that still bind, each with why and when to
+  revisit
+- Owners: the key `path` and `symbol` for each part
+- Connected to: what it uses, what uses it, and look-alikes it must not be
+  confused with
+- If you change this: **Hits** (first order) and **Does not hit** (the obvious
+  neighbor that is the wrong one). Add consumers outside the repo when known;
+  they leave no trace in it.
+- State of parts: **live**, **leftover** (still present, no longer the main
+  path) or **ghost** (named or documented but not wired; do not build on it)
+
+A cold reader should get the domain from one page. Split a page that outgrows
+that by sub-domain.
+
 ## README
 
 - What this is and why it exists

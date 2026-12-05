@@ -118,6 +118,12 @@ source, the source is named here.
 - **[Superpowers](https://github.com/obra/superpowers)** by Jesse Vincent (MIT).
   The Review rule that no pass or done claim stands without a command you ran
   this turn echoes its `verification-before-completion` skill.
+- **[ICM Architect](https://github.com/RinDig/icm-architect)** by RinDig (MIT),
+  after the paper
+  [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) by
+  Van Clief and McDermott. The map page borrows its Hits / Does not hit blocks
+  and its live, leftover, and ghost labels. The plan's Read list and the
+  cold-read checks follow its explicit stage inputs and walk test.
 - **[Diátaxis](https://diataxis.fr/)** by Daniele Procida. Document writes one
   page per job: tutorial, how-to, reference, or explanation.
 - **Anthropic.** The rules for parallel work and checks draw on

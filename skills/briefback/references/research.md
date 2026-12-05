@@ -65,7 +65,8 @@ either — they may be wrong. The reply to the user can match theirs.
 When the question is about an existing project:
 
 1. Read the nearest project guide (`AGENTS.md` or equivalent) and the
-   repository's exploration rules.
+   repository's exploration rules. When `.briefback/docs/map/` has a page for
+   the domain, read it as a lead and check its claims against the code.
 2. Read the relevant README sections, build or deploy config, dependencies,
    and tests. Try the current behavior when possible.
 3. Find the entry points, public interfaces, modules, and data flow.

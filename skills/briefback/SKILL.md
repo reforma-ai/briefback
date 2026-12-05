@@ -32,7 +32,7 @@ Research → Grill → Plan → Stage → Review → Commit
 | `tdd` | One implementation slice should proceed test-first | [references/tdd.md](references/tdd.md) |
 | `review` | A completed stage needs review, refactoring, and fixes | [references/review.md](references/review.md) |
 | `handoff` | Unfinished work is moving to a fresh context | [references/handoff.md](references/handoff.md) |
-| `document` | Finished work should become durable project documentation | [references/document.md](references/document.md) |
+| `document` | Finished work should become durable project documentation, including the map of the domains it changed | [references/document.md](references/document.md) |
 
 Accept `code-review` as an alias for `review`. A request may include a target or brief.
 
@@ -73,6 +73,12 @@ Accept `code-review` as an alias for `review`. A request may include a target or
   establish its mechanism, and repeat the original check after the fix. If that
   is not possible, state what could not be reproduced, established, or rechecked
   and why.
+- Before moving, renaming or deleting something, find what refers to it:
+  imports, config, scripts, docs, tests, and string or dynamic references.
+  Disuse is not proof. Consumers outside the repo (other repos, CI, scheduled
+  jobs) leave no trace in it: ask the user or report them as unchecked. Update
+  every referrer in the same stage, or leave the target in place. Check that a
+  new path does not collide with an existing one that differs only in case.
 - When improving a measurable metric, choose a representative workload, measure
   a baseline, identify likely noise and correctness criteria, then test hypotheses
   and measure results under comparable conditions. Check correctness and record
@@ -85,7 +91,10 @@ Accept `code-review` as an alias for `review`. A request may include a target or
   or application surface, relevant environment conditions, result, and gaps.
   Keep the record with the work; scale its detail to the check.
 - Closing report: outcome, check results and material gaps in a few lines. Do not
-  repeat the plan, worker reports or logs. Review uses its own format.
+  repeat the plan, worker reports or logs. Review uses its own format. When the
+  last stage of a plan is Complete, add one line offering Document: compress the
+  work into the domain map and remove the working files. Offer once; run it only
+  when asked.
 - Keep durable decisions (those shaping other areas later), with why and when
   to revisit them.
 - Read [references/testing.md](references/testing.md) before writing or changing
@@ -99,7 +108,7 @@ quality or context use. Work directly when delegation adds overhead or is unavai
 Follow mode-specific isolation rules.
 
 Settle shared contracts before launching compatible stages or assignments
-together. Give workers a short brief: outcome, decisions, owned files and checks.
+together. Give workers a short brief: outcome, decisions, owned files, files to read and checks.
 Collect only results, changed paths, checks and blockers. Do not redo their work.
 While workers run, do independent work. As each stage's assignments finish,
 integrate, verify, review and commit that stage, then start newly ready work.

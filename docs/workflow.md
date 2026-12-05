@@ -27,10 +27,11 @@ Use the loop for work larger than a quick fix. Skip research when the area is al
 > [!TIP]
 > Briefback keeps research, plans, handoffs, and local setup state under `.briefback/`.
 > Ignore the directory for a private workflow, commit artifacts when the team should share them, or remove working artifacts after the PR. Git and pull requests remain the record of shipped changes.
+> Pages in `.briefback/docs/` outlive the feature that produced them; commit them if the team should share the map.
 
 ### 1. Learn how the area works
 
-The agent can inspect the code without creating a research artifact. A prompt such as "Find out how authentication works in this project" may be enough before implementation.
+The agent can inspect the code without creating a research artifact. A prompt such as "Find out how authentication works in this project" may be enough before implementation. When `.briefback/docs/map/` has a page for the area, the agent starts there and checks it against the code.
 
 When findings need to survive the chat, the agent investigates in a subagent and writes them to `.briefback/<feature>/research/`. The findings can then be attached after context compaction or in a new chat.
 
@@ -51,7 +52,7 @@ Planning follows Grill when the work needs durable coordination across several s
 
 In a normal chat, Plan writes `.briefback/<slug>/plan.md`. In Native Plan mode, the agent uses the client's planning flow and native plan artifact instead.
 
-The plan keeps the settled Grill decisions and divides the feature into coherent implementation stages. A stage has one clear outcome and a practical check; it is not a quota of files or lines, and it does not need to be an independently deployable release. One real pull request may contain several stages. Each stage records why it exists, its outcome, which files it expects to change, and its prerequisites in `Depends on`, so another agent can pick it up without replaying the Grill conversation.
+The plan keeps the settled Grill decisions and divides the feature into coherent implementation stages. A stage has one clear outcome and a practical check; it is not a quota of files or lines, and it does not need to be an independently deployable release. One real pull request may contain several stages. Each stage records why it exists, its outcome, which files it expects to change, what to read first, and its prerequisites in `Depends on`, so another agent can pick it up without replaying the Grill conversation.
 
 Dependencies expose independent work. A shared-contract stage might unblock parallel backend and frontend stages, followed by integration that depends on both. A complex stage can also contain independent assignments with a combined check. Risky repetitive work starts with one verified and reviewed pilot before the rest can run in parallel.
 
@@ -80,6 +81,10 @@ The handoff records what shipped, what remains, approaches tried and dropped, au
 ### 8. Archive or document the result
 
 When requested, the agent turns research, a plan, or shipped work into a durable project page. It updates an existing page for that domain when one exists; otherwise it writes to the project's docs tree or `.briefback/docs/<domain>/`. It removes the packaged `.briefback/<slug>/` working files when no other chat or worker still uses them.
+
+Work that changed how a domain is built also updates that domain's map page in `.briefback/docs/map/`: what the domain is, who owns what, what a change to it touches, and which parts are live, leftover, or ghosts. The map compresses finished work into the architecture as it stands now, so the working files can go.
+
+When the last stage of a plan completes, the agent offers this step in one line. It runs only when you ask.
 
 Skip this step when the work does not need a page.
 
