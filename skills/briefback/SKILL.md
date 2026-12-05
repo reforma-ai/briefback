@@ -32,7 +32,7 @@ Research → Grill → Plan → Stage → Review → Commit
 | `tdd` | One implementation slice should proceed test-first | [references/tdd.md](references/tdd.md) |
 | `review` | A completed stage needs review, refactoring, and fixes | [references/review.md](references/review.md) |
 | `handoff` | Unfinished work is moving to a fresh context | [references/handoff.md](references/handoff.md) |
-| `document` | Finished work should become durable project documentation | [references/document.md](references/document.md) |
+| `document` | Finished work should become durable project documentation, including the map of the domains it changed | [references/document.md](references/document.md) |
 
 Accept `code-review` as an alias for `review`. A request may include a target or brief.
 

@@ -36,6 +36,14 @@ The chat language and `.briefback/` files do not decide this.
 A different Diátaxis job already covered nearby → link it. Do not add a
 second page of the same job for the same domain.
 
+**Map.** Work that changed how a domain is built (its parts, owners, contracts,
+or what a change to it touches) also updates that domain's map page,
+`.briefback/docs/map/<domain>.md`, whatever the project's docs tree holds. The
+search above does not apply to it. List every page with its status in
+`.briefback/docs/map/index.md`. Shape: [document-shapes.md](document-shapes.md).
+A map page is not a Diátaxis page: link a how-to or reference instead of
+repeating it.
+
 ## 3. Job
 
 Infer from the request. Name the pick in one line. Don't interview when the
@@ -48,8 +56,9 @@ goal is already in the prompt.
 | to look up a fact   | **Reference**   | API, CLI, config, flags   |
 | to understand why   | **Explanation** | architecture, design      |
 
-"Document this" with no type: a procedure → how-to; a surface → reference; a
-system → explanation.
+"Document this" with no type: shipped work in a domain → its map page; a
+procedure → how-to; a surface → reference; the design reasons of a system →
+explanation.
 
 README is a landing page, not a fifth quadrant. What + why, a short path to
 first success, then links to the other three.

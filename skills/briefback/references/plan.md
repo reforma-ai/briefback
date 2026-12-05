@@ -146,7 +146,7 @@ intermediate stage.
 - **Reuse** names the APIs to call. Tasks name outcomes, not a procedure.
   **Files** name the `symbol` in `path`.
 - **Read** names what a worker needs besides the plan and the files it edits:
-  contracts, neighboring code, research pages. Give exact paths, each with its
+  contracts, neighboring code, map and research pages. Give exact paths, each with its
   reason, or `None.` The worker opens these and what they point to, not the whole
   repo or `.briefback/<slug>/`. **Decisions**, the stage text and **Read**
   together should fit in about 8,000 tokens; beyond that, narrow **Read** first,
