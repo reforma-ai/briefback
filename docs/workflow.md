@@ -84,6 +84,8 @@ When requested, the agent turns research, a plan, or shipped work into a durable
 
 Work that changed how a domain is built also updates that domain's map page in `.briefback/docs/map/`: what the domain is, who owns what, what a change to it touches, and which parts are live, leftover, or ghosts. The map compresses finished work into the architecture as it stands now, so the working files can go.
 
+When the last stage of a plan completes, the agent offers this step in one line. It runs only when you ask.
+
 Skip this step when the work does not need a page.
 
 ## Artifacts and fresh chats

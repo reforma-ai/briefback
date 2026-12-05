@@ -91,7 +91,10 @@ Accept `code-review` as an alias for `review`. A request may include a target or
   or application surface, relevant environment conditions, result, and gaps.
   Keep the record with the work; scale its detail to the check.
 - Closing report: outcome, check results and material gaps in a few lines. Do not
-  repeat the plan, worker reports or logs. Review uses its own format.
+  repeat the plan, worker reports or logs. Review uses its own format. When the
+  last stage of a plan is Complete, add one line offering Document: compress the
+  work into the domain map and remove the working files. Offer once; run it only
+  when asked.
 - Keep durable decisions (those shaping other areas later), with why and when
   to revisit them.
 - Read [references/testing.md](references/testing.md) before writing or changing
