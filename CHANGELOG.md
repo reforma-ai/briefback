@@ -1,5 +1,11 @@
 # @reforma/briefback
 
+## 2.5.1
+
+### Patch Changes
+
+- dc1ea8e: Record tracker tasks (Clowdy, Linear, Jira, GitHub Issues) in the plan, under the plan and each stage, and in the research index, so the artifact and the task point at each other.
+
 ## 2.5.0
 
 ### Minor Changes
