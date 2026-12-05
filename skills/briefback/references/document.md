@@ -87,6 +87,8 @@ Nothing to delete when the source was only this chat. Keep the files while
 another chat or worker still uses the slug.
 
 Print the page path and which working files were removed or kept.
+Name the tracker tasks the removed files listed: their references to those
+files now point nowhere.
 
 ## Done
 
