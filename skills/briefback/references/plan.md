@@ -29,6 +29,7 @@ An explicit Plan request still writes a plan. Do not implement.
 
 **Goal:** one sentence
 **Approach:** 2–3 sentences — how the pieces fit
+**Tasks:** `<key or link>` for the whole plan (omit when none)
 
 **Decisions**
 
@@ -44,6 +45,7 @@ An explicit Plan request still writes a plan. Do not implement.
 ## Stage 1 — <title>
 
 **Depends on:** None.
+**Tasks:** `<key or link>` (omit when none)
 
 **This stage:** 2–4 sentences for someone who was not in this chat. Why this
 stage exists, what coherent outcome it reaches, and which settled decisions it
@@ -69,6 +71,7 @@ encodes. Not a file list.
 ## Stage 2 — <title>
 
 **Depends on:** Stage 1.
+**Tasks:** `<key or link>` (omit when none)
 
 **This stage:** …
 
@@ -145,6 +148,9 @@ intermediate stage.
   paragraph, the tasks, and the files.
 - **Reuse** names the APIs to call. Tasks name outcomes, not a procedure.
   **Files** name the `symbol` in `path`.
+- **Tasks** holds tracker keys or links as the tracker shows them, nothing more:
+  the tracker owns status and description. Add a key when a task is created for
+  a stage later.
 - **Read** names what a worker needs besides the plan and the files it edits:
   contracts, neighboring code, map and research pages. Give exact paths, each with its
   reason, or `None.` The worker opens these and what they point to, not the whole

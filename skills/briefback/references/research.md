@@ -13,7 +13,8 @@ not the search trail.
 
 **Parent.** Pick the slug (reuse the existing `.briefback/<slug>/research/`
 directory when continuing). Launch one subagent with the question, this
-skill's rules, and the output path. When it finishes, read only `index.md`.
+skill's rules, the output path, and the tracker task it runs for when there is
+one. When it finishes, read only `index.md`.
 Reply with that path and a short takeaway.
 
 **Subagent.** You were launched to research. Investigate, write the files,
@@ -38,6 +39,7 @@ when continuing the same research.
 `index.md` is a short map, not the full report. It contains:
 
 - the question and scope
+- the tracker task the research ran for, when there is one
 - a short summary
 - links to every topic page
 - the important files, modules, or sources
