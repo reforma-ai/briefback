@@ -53,6 +53,10 @@ encodes. Not a file list.
   - [ ] <outcome>
   - [ ] <outcome>
 
+**Read**
+
+- `path` — why this stage needs it
+
 **Files**
 
 - `path` — `symbol`: what changes
@@ -70,6 +74,10 @@ encodes. Not a file list.
 
 - [ ] Complete
   - [ ] <outcome>
+
+**Read**
+
+- `path` — why this stage needs it
 
 **Files**
 
@@ -118,7 +126,7 @@ intermediate stage.
   verification.
 - Split work when it contains distinct outcomes, independent architectural
   decisions, substantially different verification, or too much context for one
-  reliable implementation pass.
+  reliable implementation pass (see **Read**).
 - Task count is a warning that a stage may be too large, not an automatic reason
   to split it.
 - For risky repetitive work, verify and review one pilot before starting the
@@ -137,6 +145,13 @@ intermediate stage.
   paragraph, the tasks, and the files.
 - **Reuse** names the APIs to call. Tasks name outcomes, not a procedure.
   **Files** name the `symbol` in `path`.
+- **Read** names what a worker needs besides the plan and the files it edits:
+  contracts, neighboring code, research pages. Give exact paths, each with its
+  reason, or `None.` The worker opens these and what they point to, not the whole
+  repo or `.briefback/<slug>/`. **Decisions**, the stage text and **Read**
+  together should fit in about 8,000 tokens; beyond that, narrow **Read** first,
+  then consider splitting the stage. The figure is a rough ceiling, not a
+  measurement.
 - Files are edits. A `create` line names the existing file it cannot join.
   A one-call helper, pass-through, barrel, or mapping-only test belongs at the
   call site.
@@ -145,7 +160,10 @@ intermediate stage.
 ## Self-check
 
 Check the rules above. Every settled answer maps to a stage or **Out of scope**.
-A new agent can complete each stage from the plan alone.
+Cold-read one stage as an agent that never saw this chat. From **Decisions**,
+the stage text, **Read**, **Files** and **Verify** alone, can it start, and tell
+when it is done? A gap is a missing fact in the plan, not a call for more
+explanation. Every path in **Read** and **Files** exists or is `create`.
 
 ## Output
 

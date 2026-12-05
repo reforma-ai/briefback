@@ -73,6 +73,12 @@ Accept `code-review` as an alias for `review`. A request may include a target or
   establish its mechanism, and repeat the original check after the fix. If that
   is not possible, state what could not be reproduced, established, or rechecked
   and why.
+- Before moving, renaming or deleting something, find what refers to it:
+  imports, config, scripts, docs, tests, and string or dynamic references.
+  Disuse is not proof. Consumers outside the repo (other repos, CI, scheduled
+  jobs) leave no trace in it: ask the user or report them as unchecked. Update
+  every referrer in the same stage, or leave the target in place. Check that a
+  new path does not collide with an existing one that differs only in case.
 - When improving a measurable metric, choose a representative workload, measure
   a baseline, identify likely noise and correctness criteria, then test hypotheses
   and measure results under comparable conditions. Check correctness and record
@@ -99,7 +105,7 @@ quality or context use. Work directly when delegation adds overhead or is unavai
 Follow mode-specific isolation rules.
 
 Settle shared contracts before launching compatible stages or assignments
-together. Give workers a short brief: outcome, decisions, owned files and checks.
+together. Give workers a short brief: outcome, decisions, owned files, files to read and checks.
 Collect only results, changed paths, checks and blockers. Do not redo their work.
 While workers run, do independent work. As each stage's assignments finish,
 integrate, verify, review and commit that stage, then start newly ready work.

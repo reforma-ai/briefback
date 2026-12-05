@@ -65,5 +65,10 @@ suggested: Briefback tdd / review, plus project craft skills for the next slice
 
 ## Done
 
+Cold-read the handoff before printing it. With only the handoff, the plan it
+names and at most two more files, can a fresh chat say where the work stopped,
+what is ready next, who owns each active worker and which approaches are dead?
+A gap is a missing fact in the handoff; add it instead of explaining more.
+
 Print the handoff path once the plan is current and scope, active ownership,
 and next work are clear.
