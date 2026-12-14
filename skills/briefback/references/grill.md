@@ -25,9 +25,10 @@ for confirmation only in interactive mode.
 Work the tree in **rounds**. The **frontier** is every decision whose
 prerequisites are already settled.
 
-In interactive mode, ask the whole frontier in one round: number each question
-and give your recommended answer. Then wait for the answers before the next
-round. Use this format:
+In interactive mode, ask the whole frontier at once, give a reasoned
+recommendation for each question, and wait for answers. Prefer a structured
+question tool that can present the whole round in one call. Use the Markdown
+template below if no tool fits, the call fails, or the user asks for plain text.
 
 ```
 ❓ **Q1** - **<title>**
