@@ -1,5 +1,21 @@
 # @reforma/briefback
 
+## 2.5.1
+
+### Patch Changes
+
+- dc1ea8e: Record tracker tasks (Clowdy, Linear, Jira, GitHub Issues) in the plan, under the plan and each stage, and in the research index, so the artifact and the task point at each other.
+
+## 2.5.0
+
+### Minor Changes
+
+- 63b3111: Document now compresses finished work into a map page per domain in `.briefback/docs/map/`: what the domain is, who owns what, what a change to it touches, and which parts are live, leftover, or ghosts. Research and Plan read the page first when one exists. When the last stage of a plan is complete, the agent offers once to run Document.
+
+### Patch Changes
+
+- 349b36c: Add a Read list to plan stages, a rule to find what refers to a file before moving, renaming or deleting it, and a cold-read check for plans and handoffs.
+
 ## 2.4.3
 
 ### Patch Changes

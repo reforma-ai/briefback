@@ -19,10 +19,10 @@ Start by restating the task, implied decisions, and assumptions you would otherw
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are settled.
 
-When asking the user, put the whole frontier in one round, include your recommendation, and wait for answers before the next round:
+When asking the user, put the whole frontier in one round, give a reasoned recommendation for each question, and wait for answers before the next round:
 
 - **Structured question tool available:** Batch the frontier's independent questions into one call. Put facts and constraints in the description, and discrete choices with a recommended option in the options.
-- **Plain text or no structured tool:** Use this Markdown template:
+- **Fallback (no tool fits, the call fails, or the user asks for plain text):** Use this Markdown template:
 
 ```
 ❓ **Q1** - **<title>**

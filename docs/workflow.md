@@ -33,7 +33,7 @@ Use the loop for work larger than a quick fix. Skip research when the area is al
 
 The agent can inspect the code without creating a research artifact. A prompt such as "Find out how authentication works in this project" may be enough before implementation. When `.briefback/docs/map/` has a page for the area, the agent starts there and checks it against the code.
 
-When findings need to survive the chat, the agent investigates in a subagent and writes them to `.briefback/<feature>/research/`. The findings can then be attached after context compaction or in a new chat.
+When findings need to survive the chat, the agent investigates in a subagent and writes them to `.briefback/<feature>/research/`. The findings can then be attached after context compaction or in a new chat. When the research ran for a task in your tracker, `index.md` names it.
 
 If you skip research, Grill can still surface missing context.
 
@@ -52,7 +52,7 @@ Planning follows Grill when the work needs durable coordination across several s
 
 In a normal chat, Plan writes `.briefback/<slug>/plan.md`. In Native Plan mode, the agent uses the client's planning flow and native plan artifact instead.
 
-The plan keeps the settled Grill decisions and divides the feature into coherent implementation stages. A stage has one clear outcome and a practical check; it is not a quota of files or lines, and it does not need to be an independently deployable release. One real pull request may contain several stages. Each stage records why it exists, its outcome, which files it expects to change, what to read first, and its prerequisites in `Depends on`, so another agent can pick it up without replaying the Grill conversation.
+The plan keeps the settled Grill decisions and divides the feature into coherent implementation stages. A stage has one clear outcome and a practical check; it is not a quota of files or lines, and it does not need to be an independently deployable release. One real pull request may contain several stages. Each stage records why it exists, its outcome, which files it expects to change, what to read first, the tracker tasks that cover it (Clowdy, Linear, Jira, GitHub Issues, or similar, when it has any), and its prerequisites in `Depends on`, so another agent can pick it up without replaying the Grill conversation.
 
 Dependencies expose independent work. A shared-contract stage might unblock parallel backend and frontend stages, followed by integration that depends on both. A complex stage can also contain independent assignments with a combined check. Risky repetitive work starts with one verified and reviewed pilot before the rest can run in parallel.
 

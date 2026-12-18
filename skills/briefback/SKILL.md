@@ -58,6 +58,11 @@ Accept `code-review` as an alias for `review`. A request may include a target or
 - Follow the nearest project guide and load relevant skills it names. A mode
   does not expand the user's authorized scope.
 - Keep research, plans and handoffs under one `.briefback/<feature>/` slug.
+- When the work has tasks in a tracker you can reach (Clowdy, Linear, Jira,
+  GitHub Issues or similar), record their keys or links in the plan, under the
+  plan and each stage, and in the research index. Use tasks you were given or
+  can see for this work. Do not create tasks, guess keys or change task status
+  unless the user or project rules ask. No tracker or no task: write nothing.
 - Settle decisions before implementation. A stage is a verification, review and
   commit boundary, not necessarily a release or PR. Verify and review each stage
   before its separate commit (or staging per project rules), excluding unfinished
