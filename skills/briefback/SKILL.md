@@ -41,17 +41,17 @@ Accept `code-review` as an alias for `review`. A request may include a target or
 - An explicit or clearly implied mode wins. Read only its reference.
 - For substantial work, start at the earliest necessary phase without waiting
   for invocation. Skip Research when the area is understood. Skip Plan when
-  one or two compact stages fit in chat, even across areas. Load later references
+  one or two compact stages fit inline, even across areas. Load later references
   only when their phase begins.
 - `continue` and `implement` resume the current plan and latest handoff, or the
-  settled reading in chat. Proceed within authorized scope. Start unfinished
+  settled decisions. Proceed within authorized scope. Start unfinished
   stages only when dependencies are complete. With no listed dependencies,
   preserve written order unless independence is established. Read
   [references/tdd.md](references/tdd.md) when test-first work is required.
-- Neither actionable request nor mode → inspect the conversation and `.briefback/`
+- Neither actionable request nor mode → inspect context and `.briefback/`
   artifacts, then recommend a mode without starting it.
-- If two modes fit and change the immediate work, ask one question in interactive
-  mode; otherwise choose the narrower mode.
+- If two modes fit and change the immediate work, ask one question when user
+  questions are allowed by the active mode; otherwise choose the narrower mode.
 
 ## Shared rules
 

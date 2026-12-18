@@ -2,33 +2,27 @@
 
 Interview until you reach a shared understanding. Map the work as a **design tree**: every decision branches into the decisions that hang off it.
 
-Use this for non-trivial product/architecture calls. Do not grill a one-line fix.
+Use this for non-trivial product or architecture calls. Do not grill a one-line fix.
 
-Do **not** create extra docs, ADRs, or tickets as you go. Capture settled
-decisions in the reply; if a lasting convention belongs in the project's
-agent guide, say so and wait for the user to ask you to write it.
+Do **not** create extra docs, ADRs, or tickets as you go. Keep settled decisions in the conversation; if a lasting convention belongs in the project's agent guide, say so and wait until asked to write it.
 
 ## Autonomous execution
 
-If agent instructions require autonomous work, follow the same decision tree
-and fact-finding, but resolve each round internally. Choose your recommended
-answers or delegate decisions to a subagent. Record the **Settled** list in
-chat. Skip the interactive question format and do not wait for user confirmation;
-explicit user constraints and required approvals still apply.
+Decouple **how questions are settled** from **what happens after `Settled`**:
+
+- **Settling questions:** Run interactive rounds whenever host or mode rules allow asking the user, even in an autonomous run. Resolve rounds internally (pick recommended answers or delegate to a subagent) only when asking is disallowed or fully unattended execution is required.
+- **After `Settled`:** When autonomous execution is authorized, record **Settled** and proceed directly to planning or implementation without waiting for confirmation. Explicit user constraints and required approvals still apply.
 
 ## Rounds
 
-Start by restating the task, the decisions already implied by the request, and
-any assumptions you would otherwise make. If there are no open questions, ask
-for confirmation only in interactive mode.
+Start by restating the task, implied decisions, and assumptions you would otherwise make. With no open questions, confirm before continuing unless autonomous execution is authorized or asking is disallowed.
 
-Work the tree in **rounds**. The **frontier** is every decision whose
-prerequisites are already settled.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are settled.
 
-In interactive mode, ask the whole frontier at once, give a reasoned
-recommendation for each question, and wait for answers. Prefer a structured
-question tool that can present the whole round in one call. Use the Markdown
-template below if no tool fits, the call fails, or the user asks for plain text.
+When asking the user, put the whole frontier in one round, give a reasoned recommendation for each question, and wait for answers before the next round:
+
+- **Structured question tool available:** Batch the frontier's independent questions into one call. Put facts and constraints in the description, and discrete choices with a recommended option in the options.
+- **Fallback (no tool fits, the call fails, or the user asks for plain text):** Use this Markdown template:
 
 ```
 ❓ **Q1** - **<title>**
@@ -42,46 +36,21 @@ template below if no tool fits, the call fails, or the user asks for plain text.
 ➡️ **(a)** — <why this one>
 ```
 
-Each option is its own list item: one letter, one approach. Never put two
-letters in the same paragraph, and never inline `(a)` `(b)` `(c)` in the
-question body.
+Keep each option on its own bullet (one letter, one approach; never inline `(a)` `(b)` `(c)` in the body). Omit the option list when no discrete approaches exist: body, then `➡️`.
 
-A question with no discrete approaches omits the list: body, then ➡️.
-
-```
-❓ **Q2** - **Where the worker runs**
-
-The job can take 20 minutes. The HTTP request cannot.
-
-- **(a)** One call: start and wait until done; heartbeat so the worker is not reaped
-- **(b)** Start returns a job id; a second tool polls
-- **(c)** One tool, wait by default, `wait=false` to return the id
-
-➡️ **(a)** — One tool, like the button. Same timeout as the job.
-```
-
-Each round of answers reshapes the tree. Recompute the frontier. A question that depends on another still open in this round belongs to a _later_ round.
+Each round reshapes the tree. Recompute the frontier; a question depending on one still open belongs to a _later_ round.
 
 ## Facts vs decisions
 
-Finding _facts_ is your job. When a frontier question needs something from the
-repo, look it up — don't ask the user for anything you can read. Follow the
-nearest project guide (`AGENTS.md` or equivalent). A running lookup is an
-unsettled prerequisite: address the rest of the frontier now.
+Finding _facts_ is your job. Look up repo facts instead of asking what you can read. Follow the nearest project guide (`AGENTS.md` or equivalent). A running lookup is an unsettled prerequisite: address the rest of the frontier now.
 
-In interactive mode, the _decisions_ are the user's. Put each to them and wait.
+When asking is allowed, _decisions_ are the user's. Put each to them and wait.
 
-Push back when a simpler approach fits. Name blockers instead of designing
-around them. Recommend the project's default unless the user has a reason not
-to. If the guide is silent, prefer the smallest change that matches nearby
-code.
+Push back when a simpler approach fits. Name blockers instead of designing around them. Recommend the project's default unless the user has reason not to; if the guide is silent, prefer the smallest change matching nearby code.
 
 ## Done
 
-The frontier is empty and every branch has been visited. Restate the settled
-list as bullets — what we will do, not the discarded options. In interactive
-mode, wait for user confirmation. In autonomous mode, record your decisions
-and continue. Do not implement until all decisions are settled.
+The frontier is empty and every branch is settled. Restate **Settled** as bullets — what we will do, not discarded options. Do not implement until all decisions are settled. Wait for user confirmation only when asking is allowed and execution is not autonomous; otherwise continue directly.
 
 ```
 **Settled**
@@ -89,17 +58,10 @@ and continue. Do not implement until all decisions are settled.
 - <durable decision> — <why; revisit if …>
 ```
 
-Only durable decisions get a reason and revisit condition. Keep the line in
-the plan; Document carries it into the page.
+Only durable decisions get a reason and revisit condition. Keep the line in the plan; Document carries it into the page.
 
-Once settled, choose the next step. Do not ask which skill to run next.
+Once settled, pick the next step without asking which skill to run next:
 
 - A native planning flow is already open → continue there.
-- The settled work needs durable coordination across several stages,
-  non-obvious dependencies, or a likely context handoff → read
-  [plan.md](plan.md) and write the plan in this chat. The settled list becomes
-  **Decisions** in the plan; do not leave it only in this reply.
-- The work is obvious enough for one or two compact stages → keep the settled
-  list in this chat and offer to implement it next (continue directly in
-  autonomous mode when authorized). Do not create a plan only because the
-  change crosses backend, frontend, or other project areas.
+- Work needs multi-stage coordination, non-obvious dependencies, or a likely handoff → read [plan.md](plan.md) and write the plan; move **Settled** into **Decisions** instead of leaving it only in conversation.
+- Work fits one or two compact stages → keep **Settled** here; continue directly when autonomous execution is authorized or asking is disallowed, otherwise offer to implement next. Cross-area work alone does not require a plan.
