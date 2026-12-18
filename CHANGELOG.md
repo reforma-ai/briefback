@@ -1,5 +1,11 @@
 # @reforma/briefback
 
+## 2.5.2
+
+### Patch Changes
+
+- eae9a48: Prefer a structured question tool that can present the entire Grill round in one call. Keep a recommendation for each question and use Markdown when the tool cannot present the round or the user asks for plain text.
+
 ## 2.5.1
 
 ### Patch Changes
