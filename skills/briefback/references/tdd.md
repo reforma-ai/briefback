@@ -14,7 +14,10 @@ See [testing.md](testing.md) for examples and [mocking.md](mocking.md) for mocki
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at pre-agreed seams.** State the seams under test before writing any test so effort lands on critical paths and complex logic instead of every edge case. Confirm them with the user first when running interactively without settled boundaries (ask which public interface and seams to test). When running autonomously—or when seams are already implied by a settled plan or decisions—state the chosen seams explicitly and proceed without blocking for confirmation.
+**Settle the seams before writing tests.** Use the plan's agreed boundaries
+and focus on critical paths and complex logic. If a significant seam decision
+is still open, use [Grill](grill.md) under the host's question and confirmation
+rules. Record the chosen public interfaces and proceed within authorized scope.
 
 The project's own guide wins: do not add a file, port, or wrapper so a test can reach inside. One real adapter is not a seam — two (production + test, or two backends) is. Don't invent `IFooService` for an in-process collaborator you own.
 

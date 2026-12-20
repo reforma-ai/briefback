@@ -1,6 +1,6 @@
 interface:
   display_name: "Briefback"
-  short_description: "Research, decide, plan, implement, and review"
+  short_description: "Guide work from research to verified delivery"
   default_prompt: "Use $briefback to choose and run the next step for this change."
 
 policy:

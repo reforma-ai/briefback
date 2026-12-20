@@ -2,91 +2,125 @@
 
 [Back to the README](../README.md) · [Installation](installation.md)
 
-Briefback installs as one skill. Describe your task in ordinary language; the agent selects the relevant mode and follows the workflow from there. You do not need to name Briefback to activate it for substantial work.
+Briefback installs as one skill. Describe your task in ordinary language. The
+agent follows this workflow for work larger than a quick fix:
 
-For work larger than a quick fix, it starts at the earliest necessary phase. Research gathers missing context, Grill settles open decisions, and a plan preserves the sequence when the work needs several stages.
+```text
+Research → Grill → Plan → Execute → Review → Verify → Deliver
+```
 
-You can also request a specific mode directly, in ordinary language or with an explicit command.
+A quick fix takes the short path with targeted checks. A request for research
+only, discussion only, or a plan only ends at the requested outcome.
+
+## Modes
 
 | Mode | What it does | Optional command |
 | --- | --- | --- |
-| Research | Saves findings that should survive the current chat | `/briefback research` |
-| Grill | Works through assumptions and open decisions with you | `/briefback grill` |
-| Plan | Records implementation stages, dependencies, and work boundaries | `/briefback plan` |
-| TDD | Works through one red-green slice at a time, including cases that try to break the code | `/briefback tdd` |
-| Review | Reviews and refactors a stage, then fixes defects | `/briefback review` |
-| Handoff | Saves the context needed to continue in another chat | `/briefback handoff` |
-| Document | Turns research, a plan, or a shipped change into a project page | `/briefback document` |
+| [Research](../skills/briefback/references/research.md) | Saves evidence and open questions for this chat or the next | `/briefback research` |
+| [Grill](../skills/briefback/references/grill.md) | Settles open decisions under the host's question and execution rules | `/briefback grill` |
+| [Plan](../skills/briefback/references/plan.md) | Records stages, checks, dependencies, and any linked tasks | `/briefback plan` |
+| [TDD](../skills/briefback/references/tdd.md) | Develops a test-first slice during Execute | `/briefback tdd` |
+| [Review](../skills/briefback/references/review.md) | Reviews a stage and routes or fixes confirmed findings according to the assignment | `/briefback review` |
+| [Handoff](../skills/briefback/references/handoff.md) | Saves the context needed to continue in another chat | `/briefback handoff` |
+| [Document](../skills/briefback/references/document.md) | Turns research, a plan, or a shipped change into a durable project page | `/briefback document` |
 
-Requests such as “Research authentication first,” “Review the changes,” or “Save a handoff for a fresh chat” select the same modes. “Continue” resumes unfinished work with completed dependencies from the current plan or handoff, within your authorized scope.
+“Research how authentication works,” “Discuss the rollout with me,” and
+“Plan the migration only” are examples of scoped requests. Execute, Verify, and
+Deliver are workflow phases. TDD is an execution mode. Handoff and Document
+support the workflow when you need them.
 
-## The loop
+## 1. Research
 
-Use the loop for work larger than a quick fix. Skip research when the area is already understood. Plan is for work whose dependencies and progress need a durable artifact; obvious work can go from Grill straight to implementation. Settle decisions before implementation, then verify, review, and commit each stage before its dependents start.
+Check current behavior, source, constraints, and how you can verify the result
+before picking an approach or dividing the work. Reuse findings that still
+apply. Investigate the gaps that could change an implementation decision. The
+agent can give independent questions to research workers in parallel when
+the host supports subagents or child chats.
 
-> [!TIP]
-> Briefback keeps research, plans, handoffs, and local setup state under `.briefback/`.
-> Ignore the directory for a private workflow, commit artifacts when the team should share them, or remove working artifacts after the PR. Git and pull requests remain the record of shipped changes.
-> Pages in `.briefback/docs/` outlive the feature that produced them; commit them if the team should share the map.
+Save findings, source links, and open questions under
+`.briefback/<feature>/research/`. Use the index as the starting point when
+another chat takes over. Check existing domain map pages against current code.
 
-### 1. Learn how the area works
+## 2. Grill
 
-The agent can inspect the code without creating a research artifact. A prompt such as "Find out how authentication works in this project" may be enough before implementation. When `.briefback/docs/map/` has a page for the area, the agent starts there and checks it against the code.
+In interactive Grill, the agent brings significant open decisions to you with
+recommendations based on the research. Each round covers decisions ready to
+make. With user questions disabled in autonomous mode, the orchestrator makes
+decisions within the agreed scope and can ask an advisor to challenge its
+options or assumptions if the host supports one.
 
-When findings need to survive the chat, the agent investigates in a subagent and writes them to `.briefback/<feature>/research/`. The findings can then be attached after context compaction or in a new chat. When the research ran for a task in your tracker, `index.md` names it.
+The agent records decisions and assumptions in **Settled** and carries them
+into the plan when one is needed. Explicit confirmation requirements apply in
+either mode. Permission to proceed after Grill follows the request and host
+rules.
 
-If you skip research, Grill can still surface missing context.
+## 3. Plan
 
-### 2. Sharpen the idea with Grill
+Save a plan for multi-stage work using a durable host plan artifact or
+`.briefback/<feature>/plan.md`. Each stage names an observable outcome, a check,
+and its real prerequisites. Compact work can proceed from Settled when
+durable coordination is unnecessary.
 
-The agent starts Grill after research, or immediately when the area is already familiar.
+When a tracker is available and its use is authorized, reuse or create a
+feature or epic and one child task for each planned stage. Put the feature
+and stage keys in the plan. Link tasks back to the plan, relevant research,
+and specs. If the host supports chat links, link the tree to the coordinating
+chat and each stage to its working chat. Keep links and dependencies in sync
+when the plan changes.
 
-The agent explains its reading of the task, lists the assumptions and open decisions, and recommends an answer for each one. You confirm or correct the list. If an answer creates another important question, Grill keeps going.
+## 4. Execute
 
-If the agent must work autonomously, it resolves the same questions itself or
-delegates decisions to a subagent. Once settled, it chooses the next phase.
+The orchestrator selects ready stages, settles shared contracts, and gives
+substantial stages to workers when delegation is available. Each brief
+specifies the outcome, relevant decisions, owned files, and checks. Compatible
+independent stages can run together. The orchestrator can handle small changes
+and integration fixes directly.
 
-### 3. Plan implementation stages
+## 5. Review
 
-Planning follows Grill when the work needs durable coordination across several stages, non-obvious dependencies, or a likely context handoff. Work that fits one or two compact stages skips Plan, even when it touches backend and frontend. The settled reading stays in the chat. The agent offers implementation, or continues directly when autonomous and authorized.
+An independent reviewer checks delegated stages and reports findings. The
+orchestrator returns valid findings to the same worker, including after a
+pause, and tracks their resolution. A standalone review can make in-scope
+fixes when authorized.
 
-In a normal chat, Plan writes `.briefback/<slug>/plan.md`. In Native Plan mode, the agent uses the client's planning flow and native plan artifact instead.
+## 6. Verify
 
-The plan keeps the settled Grill decisions and divides the feature into coherent implementation stages. A stage has one clear outcome and a practical check; it is not a quota of files or lines, and it does not need to be an independently deployable release. One real pull request may contain several stages. Each stage records why it exists, its outcome, which files it expects to change, what to read first, the tracker tasks that cover it (Clowdy, Linear, Jira, GitHub Issues, or similar, when it has any), and its prerequisites in `Depends on`, so another agent can pick it up without replaying the Grill conversation.
+The orchestrator integrates the changes and verifies the complete result
+against the agreed criteria. Reuse applicable stage evidence and rerun checks
+affected by changes. Keep task progress, dependencies, ownership, and check
+results current as stages become ready or need more work.
 
-Dependencies expose independent work. A shared-contract stage might unblock parallel backend and frontend stages, followed by integration that depends on both. A complex stage can also contain independent assignments with a combined check. Risky repetitive work starts with one verified and reviewed pilot before the rest can run in parallel.
+To resume, open the plan, linked research and tasks, and the latest handoff
+if there is one. Recover settled decisions, who owns active work, and which
+checks still apply. Continue with a ready stage inside the authorized scope.
 
-Lower-level work often comes first: behavior-preserving refactoring, shared types, backend work, then the interface that uses them. That is a common sequence, not a template. Substantial backend and frontend changes normally stay in separate stages; a small, tightly coupled vertical change can stay together. Feature-local wiring should remain with the interface that first needs it.
+## 7. Deliver
 
-### 4. Execute authorized stages
+After verification, follow the project and host rules for delivery, such as
+leaving changes in the checkout or opening a pull request. Record the outcome,
+delivery links, significant checks, and material gaps with the plan and tasks
+when present.
 
-“Implement it” covers the agreed plan unless you specify a narrower limit, such as “only Stage 1.” The agent selects ready stages and chooses direct, delegated, or parallel execution under the skill's rules. Without a plan, it uses the settled reading. Independent work runs concurrently when it saves time or context. The parent integrates and checks results and starts newly ready work without waiting for unrelated stages.
+## Example
 
-The agent loads relevant skills named in `AGENTS.md`. If implementation spills into a later stage, it updates the plan when one exists instead of quietly expanding the current one.
+For a customer CSV export that spans the API and list UI:
 
-The parent keeps `plan.md` current as tasks finish or scope changes. A stage becomes Complete after verification, review, and commit (or staging per project rules). When several chats share a plan, one coordinator assigns the stages.
-
-### 5. Run an agent review
-
-Review normally runs in a subagent with the context of what changed and why. If the client cannot launch one, the main agent reviews the stage. The reviewer fixes defects and makes behavior-preserving refactors when the structure needs them. That may include coordinated changes across several files. If the code is already well-shaped, the assessment says so instead of manufacturing a refactor. Concrete improvements outside the safe review scope return as follow-ups; product and contract calls return as decisions.
-
-### 6. Review and commit
-
-The parent commits each stage separately and records each commit, its checks and material gaps on one line in the plan, when present. Newly ready work can start without waiting for unrelated stages.
-
-### 7. Refresh the context
-
-The handoff records what shipped, what remains, approaches tried and dropped, authorized next work, and any active worker ownership. Attach it with the plan when present so the next chat can resume without duplicating assignments.
-
-### 8. Archive or document the result
-
-When requested, the agent turns research, a plan, or shipped work into a durable project page. It updates an existing page for that domain when one exists; otherwise it writes to the project's docs tree or `.briefback/docs/<domain>/`. It removes the packaged `.briefback/<slug>/` working files when no other chat or worker still uses them.
-
-Work that changed how a domain is built also updates that domain's map page in `.briefback/docs/map/`: what the domain is, who owns what, what a change to it touches, and which parts are live, leftover, or ghosts. The map compresses finished work into the architecture as it stands now, so the working files can go.
-
-When the last stage of a plan completes, the agent offers this step in one line. It runs only when you ask.
-
-Skip this step when the work does not need a page.
+1. **Research.** Trace filters, pagination, visible columns, and permissions.
+   Record the existing list tests and where export checks can run.
+2. **Grill.** Settle that the export includes all filtered rows and visible
+   columns under the existing list permission. Record the expected row limit.
+3. **Plan.** Define a shared CSV request contract, then plan API and UI stages
+   that both depend on it. The API stage checks filtered rows and permissions.
+   The UI stage checks that the request uses the active filters and columns.
+   In Clowdy, for example, record the feature key and all three child keys in
+   the plan and link each task to its brief and working chat.
+4. **Execute.** Once the contract is ready, start the API and UI stages in
+   parallel with separate files and owners.
+5. **Review.** An independent reviewer finds that the API can skip the active
+   filter on later pages. The API worker fixes it and reports the focused check.
+6. **Verify.** Integrate the stages and exercise export from the list with a
+   filter that matches more than one page.
+7. **Deliver.** Follow the host's delivery mode and record the result and checks.
 
 ## Artifacts and fresh chats
 
@@ -100,11 +134,10 @@ Keep related work under one feature slug:
 └── handoff.md
 ```
 
-Create only the artifacts the task needs. Attach the research, plan, or handoff
-when moving to a fresh chat, then ask the agent to continue. It resumes the
-ready unfinished work within the authorized scope rather than restarting the
-feature. Local CLI setup state lives separately at `.briefback/config.json`.
+Create the artifacts the work needs. Use Handoff when moving unfinished work to
+a fresh chat. Use Document when asked to turn findings or shipped changes into
+durable project documentation, including the domain map where applicable.
+Local CLI setup state lives separately at `.briefback/config.json`.
 
-The installed skill's [mode references](../skills/briefback/references/) define
-the agent instructions. [BRIEFBACK.md](../BRIEFBACK.md) sequences the project
-workflow; it is managed by the CLI in consuming projects.
+The CLI installs and refreshes the project workflow from the
+[BRIEFBACK.md template](../BRIEFBACK.md).

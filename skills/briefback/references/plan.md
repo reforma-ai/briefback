@@ -1,19 +1,34 @@
 # Plan
 
-Write **one** plan another developer or agent can pick up without this chat.
-
-Open decisions → read [grill.md](grill.md), then resume once settled.
-When Plan was selected automatically, obvious work that fits one or two compact
-stages can keep the settled reading in chat and follow Grill's next-step rules.
-An explicit Plan request still writes a plan. Do not implement.
+Save one plan for multi-stage work so another chat can continue from it.
+Start from current [Research](research.md) and [Grill](grill.md)'s **Settled**
+decisions. Resolve missing facts or open decisions that affect the stages
+before slicing the work. Compact work can stay in chat when it needs no
+durable plan. An explicit Plan request always produces a plan and stops there.
 
 ## Where
 
-- **Native planner** (built-in plan UI): plan artifact / reply only. No
-  `.briefback/` files.
-- **Otherwise:** `.briefback/<slug>/plan.md` (kebab-case from the feature;
-  reuse the slug). Print the path.
-- A plan file already on the branch: update that file.
+Update the existing plan when one exists. Otherwise write
+`.briefback/<slug>/plan.md` under the research slug or use a native planner if
+its plan can be reopened and linked from tasks when applicable. Give the user
+the path or the plan reference.
+
+## Tracker and chats
+
+When a tracker is available and management is authorized by the user or
+project, reuse or create a feature task or epic and one child task per plan
+stage. Look for existing tasks before creating them. Put the goal and
+acceptance check on each task, mirror real stage dependencies, and record the
+feature and stage keys in the plan. From each task, link back to the plan and
+its applicable research and specifications. Name the feature task in the
+research index.
+
+When the host can associate chats with tasks, link the tree to the coordinating
+chat and each stage task to its working chat. When the plan changes, update the
+task boundaries, dependencies, references, and chat associations to match. On
+a host without those capabilities, keep the equivalent coordination context
+in the plan and handoff. Honor the scope of a planning-only request when
+deciding whether task changes are authorized.
 
 ## Shape
 
@@ -21,20 +36,23 @@ An explicit Plan request still writes a plan. Do not implement.
 # <Feature>
 
 > Keep this plan current during implementation.
-> Check off tasks as their outcomes are completed.
-> Check a stage only after done-when, verification, review, and commit
-> (or staging per project rules).
-> Record scope changes before leaving the stage.
-> Record landed commits and their checks under the stage they implement.
+> Check off outcomes as they are completed.
+> Mark a stage complete when its outcome, review, and required stage checks pass.
+> Record scope changes, review findings, and check evidence as work progresses.
+> Record final integrated verification and delivery for the feature.
 
 **Goal:** one sentence
 **Approach:** 2–3 sentences — how the pieces fit
-**Tasks:** `<key or link>` for the whole plan (omit when none)
+**Feature task:** `<key or link>` (omit when none)
+**Research and specs:** <links to applicable sources>
 
 **Decisions**
 
 - <settled grill answer>
-- <settled grill answer>
+
+**Assumptions**
+
+- <material assumption>
 
 **Reuse:** existing APIs this plan calls (`path`)
 
@@ -45,7 +63,8 @@ An explicit Plan request still writes a plan. Do not implement.
 ## Stage 1 — <title>
 
 **Depends on:** None.
-**Tasks:** `<key or link>` (omit when none)
+**Stage task:** `<key or link>` (omit when none)
+**Assignment:** <worker and working chat or workspace when assigned>
 
 **This stage:** 2–4 sentences for someone who was not in this chat. Why this
 stage exists, what coherent outcome it reaches, and which settled decisions it
@@ -66,12 +85,13 @@ encodes. Not a file list.
 
 **Done when:** <one observable sentence>
 **Verify:** `<command>`
-**Commits:** None yet.
+**Evidence:** <review result, checks, limits, and change links as available>
 
 ## Stage 2 — <title>
 
 **Depends on:** Stage 1.
-**Tasks:** `<key or link>` (omit when none)
+**Stage task:** `<key or link>` (omit when none)
+**Assignment:** <worker and working chat or workspace when assigned>
 
 **This stage:** …
 
@@ -88,26 +108,32 @@ encodes. Not a file list.
 
 **Done when:** …
 **Verify:** `<command>`
-**Commits:** None yet.
+**Evidence:** <review result, checks, limits, and change links as available>
+
+## Integrated verification and delivery
+
+**Verify:** <commands and acceptance flows for the combined result>
+**Evidence:** <observations and limits when run>
+**Delivery:** <authorized target and result, with links when available>
 ```
 
-Nested tasks are progress; a checked child does not complete the stage.
+Use checkboxes for steps within a stage and tracker tasks for stage outcomes.
 
 ## Dependencies and delegation
 
 **Depends on** lists actual prerequisite stages or `None`, without cycles.
-Number prerequisites before dependents. Expose independent stages; do not chain
-them by default. Define shared contracts and ownership in **Files** and tasks.
-Within a stage, identify useful
-parallel assignments and their combined verification. Keep tightly coupled work
-together; no extra stages or scaffolding just for parallelism.
+Number prerequisites before dependents and expose independent stages.
+Use **Files** and **Assignment** to define boundaries and shared contracts.
+Keep tightly coupled work together and delegate ready, compatible substantial
+stages in parallel when the host supports it.
 
 ## Keep current
 
-Keep the plan current as workers report. Under **Commits**, record each landed
-or partial commit on one line: hash, summary, `checked:` commands and results
-(or `none`), plus `not checked:` for material gaps. Do not copy logs. Keep
-`None yet.` until a commit exists.
+Update the plan and linked tasks as workers report. Record stage ownership,
+review findings and resolution, checks and results, material limits, and
+commit or PR links where available. Keep the integrated verification and
+delivery result with the whole feature. If interrupted, use these records
+and the [handoff](handoff.md) when present to choose the next ready stage.
 
 ## Stage boundaries
 
@@ -132,7 +158,7 @@ intermediate stage.
   reliable implementation pass (see **Read**).
 - Task count is a warning that a stage may be too large, not an automatic reason
   to split it.
-- For risky repetitive work, verify and review one pilot before starting the
+- For risky repetitive work, review and verify one pilot before starting the
   rest. Parallelize independent targets.
 
 ## Rules
@@ -140,17 +166,16 @@ intermediate stage.
 - Ground every stage in the files listed under it. A cited path exists, or it is
   `create`.
 - One approach. No menu, no TBD, no “handle edge cases”, no “similar to Stage n”.
-- **Decisions** is one bullet per settled grill answer: what we will do.
-  Keep durable decisions with their reason and revisit condition. **Out of
-  scope** is the settled nos; discard other options.
+- **Decisions** carries settled Grill answers. Keep durable decisions with
+  their reason and revisit condition.
+- **Assumptions** records material assumptions that affect the plan.
+- **Out of scope** lists agreed exclusions.
 - **This stage** applies the decisions that bind this stage. An agent who never
   saw the grill should understand the job from **Decisions** plus this
-  paragraph, the tasks, and the files.
-- **Reuse** names the APIs to call. Tasks name outcomes, not a procedure.
-  **Files** name the `symbol` in `path`.
-- **Tasks** holds tracker keys or links as the tracker shows them, nothing more:
-  the tracker owns status and description. Add a key when a task is created for
-  a stage later.
+  paragraph, the outcomes, and the files.
+- **Reuse** names the APIs to call. **Files** name the `symbol` in `path`.
+- **Feature task** and **Stage task** hold the tracker key or link when
+  available. Update them when a task is created, moved, or replaced.
 - **Read** names what a worker needs besides the plan and the files it edits:
   contracts, neighboring code, map and research pages. Give exact paths, each with its
   reason, or `None.` The worker opens these and what they point to, not the whole
@@ -161,11 +186,13 @@ intermediate stage.
 - Files are edits. A `create` line names the existing file it cannot join.
   A one-call helper, pass-through, barrel, or mapping-only test belongs at the
   call site.
-- **Done when** is one observable sentence. **Verify** is the command to run.
+- **Done when** is one observable sentence. **Verify** names the command or
+  acceptance flow that checks it.
 
 ## Self-check
 
-Check the rules above. Every settled answer maps to a stage or **Out of scope**.
+Check that each settled decision maps to its stage or **Out of scope** and
+that material assumptions appear under **Assumptions**.
 Cold-read one stage as an agent that never saw this chat. From **Decisions**,
 the stage text, **Read**, **Files** and **Verify** alone, can it start, and tell
 when it is done? A gap is a missing fact in the plan, not a call for more
@@ -173,5 +200,5 @@ explanation. Every path in **Read** and **Files** exists or is `create`.
 
 ## Output
 
-Print the path. Implementation starts only when authorized and follows the
-skill's execution rules.
+Report the plan path or saved plan link. Implementation follows the skill's
+execution rules when authorized.

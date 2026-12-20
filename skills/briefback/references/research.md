@@ -1,27 +1,23 @@
 # Research
 
-Learn how an area works and leave a map that another chat can use without
-repeating the investigation. Research only. Do not plan or implement the change.
+Learn how an area works and leave a map another chat can use. In the full
+workflow, Research comes before Grill, implementation choices, and stage
+slicing. A research-only request ends with the findings.
 
-The user can ask for research in a regular prompt. Use this skill when the
-findings should survive context compaction or move to another chat.
+Start with current behavior, the relevant code, constraints, and feasible ways
+to verify the result. Read existing research and refresh only stale or missing
+evidence. Resolve unknown facts that could change an implementation stage before
+settling that decision or starting that stage.
 
-## Isolation
+## Coordinate an investigation
 
-Run the investigation in a **subagent**. The parent chat keeps the question,
-not the search trail.
-
-**Parent.** Pick the slug (reuse the existing `.briefback/<slug>/research/`
-directory when continuing). Launch one subagent with the question, this
-skill's rules, the output path, and the tracker task it runs for when there is
-one. When it finishes, read only `index.md`.
-Reply with that path and a short takeaway.
-
-**Subagent.** You were launched to research. Investigate, write the files,
-return the path and a one-paragraph takeaway. Do not launch another subagent.
-
-If this client cannot launch a subagent, write the files in this chat, then
-reply from `index.md` only.
+The coordinator picks the question and reuses the feature's research directory.
+When the host supports research workers or child chats, delegate independent
+questions in parallel with clear scope and output paths. Give each worker a
+tracker task reference when relevant. Workers record evidence and report the
+path and a short takeaway. The coordinator brings the findings together in
+`index.md` and follows up on decision-changing gaps. A focused investigation
+can stay in the current chat.
 
 ## Output
 
@@ -42,7 +38,8 @@ when continuing the same research.
 - the tracker task the research ran for, when there is one
 - a short summary
 - links to every topic page
-- the important files, modules, or sources
+- the important files, modules, or source links
+- practical ways to verify the behavior or result
 - open questions that research could not answer
 - material assumptions and coverage limits: paths not read or behavior not run
 
@@ -167,7 +164,7 @@ notes:
 1. How does this area work?
 2. Where are the important files, modules, or sources?
 3. What constraints will affect the work?
-4. What is still unknown, assumed, or unexamined?
+4. How could we verify the result?
+5. What is still unknown, assumed, or unexamined?
 
-Print the path to `index.md` and a short takeaway. Do not paste the full notes
-into the reply.
+For research-only work, report the path to `index.md` and a short takeaway.

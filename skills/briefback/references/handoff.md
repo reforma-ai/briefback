@@ -1,21 +1,22 @@
 # Handoff
 
 For unfinished work moving to a fresh chat, write a handoff the next chat can
-attach. Together with the plan, it is the durable source of truth.
+attach. Use it with the plan, related research, and tracker tasks to recover
+scope, decisions, progress, and ownership.
 
 ## Steps
 
-1. **Find the context.** Use the plan the user named, the last handoff, or the
-   settled reading in this thread. A plan is optional.
-2. **Current work.** Record changed or active stages, shipped paths and commits,
-   pending checks, remaining work, and material dead ends, with why.
-   Include active workers' ownership, workspaces, and how to collect results.
-   Collect or stop workers that cannot continue, preserving unfinished changes
-   before transferring ownership.
-3. **Bleed.** Work that belongs to a later stage but landed, or should have.
-   Update the plan's tasks, dependencies, and completion to match reality.
-4. **Next work.** List ready work within the authorized scope, its done-when,
-   and existing assignments. Include blockers on remaining work.
+1. **Find the context.** Reopen the plan, linked research and tasks, and last
+   handoff when available. Recover the settled decisions and assumptions.
+2. **Current work.** Record active stages, changes, review findings and their
+   resolution, check results and gaps, and remaining work. Include the
+   responsible workers, their chats or workspaces, and how to resume them.
+   Keep the same worker through pauses and review. If a worker cannot
+   continue, preserve their unfinished changes and evidence before transfer.
+3. **Synchronize progress.** Update the plan and any tracked tasks, including
+   dependencies, completion, and links, to match the current work.
+4. **Next work.** Check actual dependency state and list ready stages with
+   their acceptance criteria and existing assignments. Include blockers.
 5. **Write** `.briefback/<slug>/handoff.md` (create dirs). Reuse the same slug
    for the feature so the next chat overwrites this file. Not OS temp.
 6. **Print** the path and what the fresh chat should attach.
@@ -30,29 +31,27 @@ skill's dependency and execution rules.
 ```markdown
 # Handoff: <slug>
 
-> Next chat: read this file and the plan when present. Resume within the
-> authorized scope, respecting dependencies and existing worker ownership.
-> Do not resurrect discarded approaches from a chat summary.
+> Next chat: read this file, the plan, research, and tracker tasks where
+> available. Recover decisions, ownership, and verified progress before
+> choosing the next ready stage within authorized scope.
 
-## Plan
+## Context
 
-path: <file the next chat can open | none>
-sync: updated | unchanged | not used
-scope: <authorized plan/stages; settled reading when path is none>
+plan: <path or saved plan link, when present>
+research: <research index and relevant pages, when present>
+tasks: <feature and stage task keys or links, when present>
+scope: <authorized work and relevant decisions or where to find them>
 
 ## Current work
 
 <repeat for changed or active stages>
 stage: <title and progress>
-shipped: <paths, commit hashes if any>
-remaining: <work, pending checks, and blockers | none>
-dead ends: <material discarded approach and why; omit if none>
-worker: <active owner, workspace/branch, and how to collect results | none>
-
-## Bleed
-
-<what leaked into / out of later stages, and how the plan changed>
-none
+changes: <paths and delivery links if available>
+review: <findings and corrections, or pending review>
+checks: <evidence, limits, and pending checks>
+remaining: <work and blockers, when present>
+dead ends: <material discarded approach and why, when present>
+worker: <owner, working chat or workspace, and how to resume them>
 
 ## Next work
 
@@ -60,15 +59,14 @@ none
 stage: <title>
 done when: <criterion>
 assignment: <resume existing worker | unassigned>
-suggested: Briefback tdd / review, plus project craft skills for the next slice
+phase: <next workflow phase>
 ```
 
 ## Done
 
-Cold-read the handoff before printing it. With only the handoff, the plan it
-names and at most two more files, can a fresh chat say where the work stopped,
-what is ready next, who owns each active worker and which approaches are dead?
-A gap is a missing fact in the handoff; add it instead of explaining more.
+Cold-read the handoff and the references it names. A fresh chat should be able
+to tell where work stopped, which decisions apply, what was verified, who
+owns each active stage, and what is ready next.
 
 Print the handoff path once the plan is current and scope, active ownership,
 and next work are clear.

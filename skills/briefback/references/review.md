@@ -1,33 +1,26 @@
 # Code review
 
-Review a finished stage, refactor avoidable structure, and fix defects. This is
-not a lint pass: working code can still need structural changes. Ask the user
-only when the call needs a product or design decision.
+Review completed changes in order of correctness, safety, expected load,
+tests, speed, and simplicity. Ask the user only for significant decisions
+when host rules allow it.
 
-Review in order: correctness, safety, expected load, tests, speed, and simplicity.
+## Review a delegated stage
 
-## Isolation
+The coordinator assigns a reviewer independent of the implementer. A single
+independent review can cover compatible stages. Give the reviewer the scoped
+diff, intent and settled constraints, expected outcome, and planned checks.
 
-Run the review in **one subagent**. The parent chat keeps the brief, not the
-review trail.
+The reviewer reports findings with source locations, concrete consequences,
+and the smallest sufficient correction. Leave the stage's changes with its
+worker. The coordinator returns valid findings to that worker, including
+after a pause, and checks their resolution. Coordinate any shared contract
+changes and handle small integration fixes centrally. Record the review
+status and any remaining decisions with the stage.
 
-**Parent.** Brief the subagent, then launch it with this skill's rules:
-
-1. **What changed** — scoped paths, or the git range to diff
-2. **Why** — the stage intent (stage briefing, user request, settled constraints
-   that affect this diff) and its **Done when** and **Verify**
-
-Use a reviewer separate from the implementer when subagents are available.
-During concurrent work, provide the stage's diff and coordinate fixes that
-overlap another worker's changes or shared contracts. Verify the integrated
-result before committing.
-
-When it finishes, relay its return. Do not re-review.
-
-**Subagent.** You were launched to review. Review, fix, and verify. Return
-the assessment and applicable result sections. Do not launch another subagent.
-
-If this client cannot launch a subagent, review in this chat.
+For direct work, follow the applicable review rules. If the host cannot
+supply an independent reviewer, disclose that limit and follow any required
+review gate. The rest of this reference provides review criteria for both
+paths. Apply fixes directly only when the review brief authorizes editing.
 
 ## Scope
 
@@ -56,7 +49,7 @@ Use relevant docs and runtime or deploy config to establish expected data size,
 concurrency, and process count. Judge scale against that evidence; state an
 assumption when it affects a fix or finding. Do not design for imaginary load.
 
-## Fix
+## Evaluate fixes
 
 Refactors preserve behavior; bug fixes restore behavior established by the
 brief, contracts or tests. Judge structure by nesting, branching, state held
@@ -115,16 +108,13 @@ not a style preference. Respect a documented shortcut
 while its assumptions and stated limits still hold; check them against the
 stage and expected use.
 
-**Fix vs leave**
+**Resolve findings**
 
-- A confirmed defect with established intended behavior, or a behavior-preserving
-  improvement, verifiable inside the stage → fix it now, even across several
-  affected files. Do not return an actionable list instead of safe fixes.
-- Needs a product call, changes the contract, reaches an unrelated subsystem,
-  or cannot be verified safely → leave it on the decision list.
-- The whole implementation shape is wrong but a behavior-preserving replacement
-  fits the stage and can be verified → replace it. Otherwise explain the
-  replacement you would ship. Do not nibble.
+In findings-only review, report confirmed defects and concrete structural
+improvements that fit the stage, then leave corrections with the worker.
+In a standalone review authorized to edit, fix those issues directly. A
+change that needs a product call, changes the contract, reaches an unrelated
+subsystem, or cannot be verified safely belongs in the decision list.
 
 Tie-break: existing helper > inline > new helper.
 
@@ -135,19 +125,18 @@ structure and checks support the stage. Do not refactor to prove activity.
 
 ## Verify
 
-No pass / done / clean claim without a command you ran in **this** turn.
-Identify the command → run it full → read exit and failures → then claim.
-
-Use the project's test and lint for the scoped files. Do not weaken the stage's
-**Verify** check to make it pass; if that check must change, say so in the
-return.
+Support findings with source evidence or a focused check. Report the commands
+run and observed results. Reuse valid evidence and leave the integrated Verify
+gate to the coordinator. When authorized to make a fix, run the applicable
+checks for changed behavior. Preserve the stage's **Verify** acceptance
+criteria and surface any needed change to them.
 
 Before a refactor, establish the behavior to preserve. Use existing checks;
 add focused characterization coverage only where needed. Verify each coherent
 structural change before building on it.
 
-A bug you fixed with no covering test → add a regression test or list
-`no test: …`.
+For a fixed bug without coverage, add a focused regression test when warranted
+or record the coverage gap.
 
 ## Output
 
@@ -161,9 +150,13 @@ concrete consequence, and smallest sufficient fix. Put the most serious first.
 
 <What the change does, remaining risks, and whether a broader refactor was warranted.>
 
+### Findings
+
+- <source location, concrete consequence, and smallest sufficient fix>
+
 ### Fixed
 
-- <what you changed and why, one line each>
+- <what you changed and why, when authorized to edit>
 
 ### Follow-ups
 
@@ -181,16 +174,11 @@ matters, and what to change.>
 <How to fix it. One obvious change → that change. A call they have to make → the real options and which you'd pick.>
 ```
 
-Omit **Fixed** when you changed nothing. Omit **Follow-ups** when there is no
-concrete worthwhile improvement outside the safe review scope. A safe in-scope
-improvement is a fix, not a follow-up. Omit **Needs a decision** when nothing is
-left unfixed. The heading is the problem, not a category. Do not invent work.
-
-A check that failed → say which command and what failed. Passed checks stay
-out of the reply. If something material could not be checked, add one
-`Not checked: …` line. State load assumptions only when they affect the result.
+Include only sections with results. Record failure details and material check
+limits. State load assumptions when they affect the result.
 
 ## Done
 
-Scoped safe defects and avoidable structure are fixed, verification ran this
-turn, and remaining improvements or decisions have a next action.
+The review is complete when confirmed findings and their evidence are
+reported. The stage remains with its worker until required corrections are
+resolved. The coordinator owns final verification of the integrated result.
