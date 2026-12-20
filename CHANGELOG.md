@@ -1,5 +1,11 @@
 # @reforma/briefback
 
+## 2.6.0
+
+### Minor Changes
+
+- 26fe806: Align the Briefback skill and generated project instructions on Research → Grill → Plan → Execute → Review → Verify → Deliver, with resumable plans and optional host tracking and delegation.
+
 ## 2.5.2
 
 ### Patch Changes
