@@ -87,7 +87,7 @@ open decisions. A durable plan coordinates multi-stage work. The orchestrator
 reviews and verifies the integrated result before delivery under the host's
 rules.
 
-[Full workflow and modes](docs/workflow.md)
+[Briefback skill and its modes](skills/briefback/SKILL.md)
 
 ## Documentation
 
