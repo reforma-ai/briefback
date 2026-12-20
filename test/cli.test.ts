@@ -10,6 +10,11 @@ import {
   runCli,
 } from '../src/cli';
 
+const projectWorkflow = readFileSync(
+  join(import.meta.dir, '..', 'BRIEFBACK.md'),
+  'utf8',
+);
+
 function project() {
   const cwd = mkdtempSync(join(tmpdir(), 'briefback-'));
   let stdout = '';
@@ -32,7 +37,6 @@ test('init --yes installs the skill then docs without prompting', async () => {
   try {
     const status = await runCli(['init', '--yes'], {
       ...context,
-      workflow: '# Workflow\n',
       promptDocs: () => {
         throw new Error('prompt should not run');
       },
@@ -47,7 +51,7 @@ test('init --yes installs the skill then docs without prompting', async () => {
       ['add', 'reforma-ai/briefback', '--skill', 'briefback', '--yes'],
     ]);
     expect(readFileSync(join(context.cwd, 'BRIEFBACK.md'), 'utf8')).toBe(
-      `${GENERATED_MARKER}\n\n# Workflow\n`,
+      `${GENERATED_MARKER}\n\n${projectWorkflow}`,
     );
     expect(context.output().stdout).toContain('Briefback initialized');
     expect(readFileSync(join(context.cwd, 'AGENTS.md'), 'utf8')).toBe(
@@ -179,7 +183,6 @@ test('update refreshes only the Briefback skill and generated workflow', async (
   try {
     const status = await runCli(['update', '--project', '--yes'], {
       ...context,
-      workflow: '# Current workflow\n',
       runSkills: (args) => {
         context.calls.push(args);
         return 0;
@@ -191,7 +194,7 @@ test('update refreshes only the Briefback skill and generated workflow', async (
       ['update', ...BRIEFBACK_SKILLS, '--project', '--yes'],
     ]);
     expect(readFileSync(join(context.cwd, 'BRIEFBACK.md'), 'utf8')).toBe(
-      `${GENERATED_MARKER}\n\n# Current workflow\n`,
+      `${GENERATED_MARKER}\n\n${projectWorkflow}`,
     );
     expect(context.output().stdout).toContain('Briefback updated.');
   } finally {

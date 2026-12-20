@@ -30,8 +30,8 @@ substantial work without being named. For example:
 > Research how authentication works in this project.
 
 Or ask for a change, such as “Add CSV export to the customer list.” Use a task
-that fits your repo. Confirm the agent's settled understanding before it
-implements. See the [README example](../README.md#a-request-that-can-go-wrong)
+that fits your repo. When interactive Grill is enabled, answer the agent's
+open questions before it implements. See the [README example](../README.md#a-request-that-can-go-wrong)
 and [workflow reference](workflow.md) for what happens next.
 
 ## Update

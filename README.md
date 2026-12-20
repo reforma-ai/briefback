@@ -63,33 +63,29 @@ columns, keeping the existing permissions. Does that match what you want?”
 
 **You:** “Yes, build that.”
 
-The agent implements and checks the agreed change, then reviews it.
+The agent implements the agreed change, reviews it, verifies it with the list
+filters and permissions, and delivers it according to the project rules.
 
 ## What the skill adds
 
-A good prompt can ask for questions too. Briefback makes that discipline
-reusable across tasks: inspect the code, settle decisions, then build and
-review. Interactive mode asks you; autonomous mode resolves open questions.
-
-- **Decisions stay yours.** The agent looks up facts and challenges assumptions;
-  you settle product and design choices or delegate them in autonomous mode.
-- **Scope stays reviewable.** Each coherent stage is verified, reviewed, and
-  committed separately. Independent work can run in parallel within your agreed
-  scope. Plans and handoffs preserve context across stages or chats.
-- **Process follows the task.** Research and a written plan are used when
-  needed. A typo or one-line fix does not need the loop.
+- **Decisions follow the host's mode.** Interactive Grill brings open choices
+  to you. In autonomous mode with questions disabled, the orchestrator records
+  the choices it makes within your scope.
+- **Plans preserve progress.** Multi-stage work has checkable outcomes and
+  dependencies. Authorized trackers and working chats can link to those stages.
+- **Quick fixes stay short.** Ask for research, discussion, or planning alone
+  when that is the result you need.
 
 ## 🔄 The loop
 
 ```text
-Research → Grill → Plan → Stage → Review → Commit
-                          ↑                   │
-                          └── Ready stages ─┘
+Research → Grill → Plan → Execute → Review → Verify → Deliver
 ```
 
-Grill settles decisions before implementation. Each stage is implemented,
-checked, reviewed, and committed before its dependent stages start. Research is
-for unfamiliar areas; a written plan coordinates work across stages or chats.
+Research establishes current behavior and constraints before Grill settles the
+open decisions. A durable plan coordinates multi-stage work. The orchestrator
+reviews and verifies the integrated result before delivery under the host's
+rules.
 
 [Full workflow and modes](docs/workflow.md)
 
