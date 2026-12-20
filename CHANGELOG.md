@@ -1,5 +1,11 @@
 # @reforma/briefback
 
+## 2.6.1
+
+### Patch Changes
+
+- 59b1434: Link to the Briefback skill as the workflow and mode reference. Keep the separate installation guide for CLI options, updates, and plugin setup.
+
 ## 2.6.0
 
 ### Minor Changes
